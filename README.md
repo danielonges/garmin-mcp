@@ -65,10 +65,11 @@ Not included: skin temperature (`garminconnect` has no endpoint), swim workouts 
 
 ## Development
 
-Everything lives in `garmin_mcp.py`. Tests are offline and cover the computed logic (PMC, load flag, workout builder, stream and weather shaping) and tool registration:
+The server lives in `src/garmin_mcp/server.py`. Tests are offline and cover the computed logic (PMC, load flag, workout builder, stream and weather shaping) and tool registration:
 
 ```sh
-uv run python test_garmin_mcp.py
+uv sync
+uv run pytest
 ```
 
 Tools that call Garmin are not covered, since that needs a live account.

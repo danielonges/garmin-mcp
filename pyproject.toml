@@ -2,11 +2,21 @@
 name = "garmin-mcp"
 version = "0.1.0"
 description = "Personal Garmin Connect MCP server"
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = ["garminconnect>=0.3.21", "mcp>=2.3"]
 
+[project.urls]
+Repository = "https://github.com/danielonges/garmin-mcp"
+
 [project.scripts]
 garmin-mcp = "garmin_mcp:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [build-system]
 requires = ["hatchling"]

@@ -4,15 +4,16 @@ Personal Garmin Connect MCP server (stdio, Python 3.12+, managed with `uv`). See
 
 ## Layout
 
-- `garmin_mcp.py`: the whole server. Sections: activities, sleep/recovery/wellness, Garmin training metrics, computed cross-tool metrics (PMC, trends, readiness), workouts (write), then `login()` / `main()`.
-- `test_garmin_mcp.py`: offline checks for the pure logic. No pytest; a `__main__` loop runs every `test_*` function.
-- `pyproject.toml`: entry point `garmin-mcp = garmin_mcp:main`. Deps: `garminconnect`, `mcp`.
+- `src/garmin_mcp/server.py`: the whole server. Sections: activities, sleep/recovery/wellness, Garmin training metrics, computed cross-tool metrics (PMC, trends, readiness), workouts (write), then `login()` / `main()`.
+- `src/garmin_mcp/__init__.py` re-exports `main`; `__main__.py` enables `python -m garmin_mcp`.
+- `tests/test_server.py`: offline pytest checks for the pure logic.
+- `pyproject.toml`: hatchling build, entry point `garmin-mcp = garmin_mcp:main`. Deps: `garminconnect`, `mcp`; dev group: `pytest`.
 
 ## Commands
 
 ```sh
 uv sync
-uv run python test_garmin_mcp.py     # must pass before any commit
+uv run pytest                        # must pass before any commit
 uv run garmin-mcp login              # interactive, needs a real account; do not run unprompted
 uv run garmin-mcp                    # starts the stdio server
 ```

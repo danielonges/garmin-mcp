@@ -1,9 +1,9 @@
-"""Offline checks for the computed logic. Run: uv run python test_garmin_mcp.py"""
+"""Offline checks for the computed logic. Run: uv run pytest"""
 
 import asyncio
 from datetime import date, timedelta
 
-from garmin_mcp import build_workout, km, load_flag, mcp, pmc, slim_weather, streams, weekly_trends
+from garmin_mcp.server import build_workout, km, load_flag, mcp, pmc, slim_weather, streams, weekly_trends
 
 
 def test_pmc():
@@ -67,9 +67,3 @@ def test_tools_registered():
     names = {t.name for t in asyncio.run(mcp.list_tools())}
     assert {"garmin_get_activities", "get_pmc_status", "push_workout_to_watch"} <= names, names
 
-
-if __name__ == "__main__":
-    for name, fn in list(globals().items()):
-        if name.startswith("test_"):
-            fn()
-            print("ok", name)
