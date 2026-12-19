@@ -73,3 +73,7 @@ uv run pytest
 ```
 
 Tools that call Garmin are not covered, since that needs a live account.
+
+## License
+
+[MIT](LICENSE)
