@@ -1,0 +1,13 @@
+[project]
+name = "garmin-mcp"
+version = "0.1.0"
+description = "Personal Garmin Connect MCP server"
+requires-python = ">=3.12"
+dependencies = ["garminconnect>=0.3.21", "mcp>=2.3"]
+
+[project.scripts]
+garmin-mcp = "garmin_mcp:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
